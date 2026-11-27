@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indonesia in Motion — What Changed, 2020–2024</title>
+<meta name="description" content="Indonesia's national statistics told as change: pick any indicator and any two years, see what moved, by how much, and why it matters. Real figures from BPS and the World Bank.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <p class="brand"><span class="mark" aria-hidden="true">↗</span> Indonesia in Motion
+      <small>A statistics site about change, not snapshots — 2020 → 2024</small>
+    </p>
+    <nav aria-label="Sections">
+      <a href="#explorer">Change Explorer</a>
+      <a href="#movers">Biggest Movers</a>
+      <a href="#story">Three Acts</a>
+      <a href="#compare">Head to Head</a>
+      <a href="#table">All Numbers</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <p class="kicker">Indonesia · 2020 — 2024 · 22 official indicators</p>
+    <h1>Five years, in motion.</h1>
+    <p class="lede">A snapshot tells you where Indonesia stands. This site tells you where it is <em>going</em>: pick any indicator and any two years, and see exactly what changed — and how fast. Every number is a real published figure, labelled with its source.</p>
+    <div class="hero-stats" id="hero-stats">
+      <p>Loading the headline changes…</p>
+    </div>
+    <p class="hero-cta"><a href="#explorer">Open the Change Explorer ↓</a></p>
+  </section>
+
+  <section id="explorer" class="block">
+    <p class="kicker">01 · The Change Explorer</p>
+    <h2>Pick a number. Pick two years. See the change.</h2>
+    <div class="explorer-controls">
+      <label for="explorer-indicator">Indicator
+        <select id="explorer-indicator"></select>
+      </label>
+      <label for="from-year">From
+        <select id="from-year"></select>
+      </label>
+      <label for="to-year">To
+        <select id="to-year"></select>
+      </label>
+    </div>
+    <div id="explorer-result" aria-live="polite">
+      <p>Loading the explorer…</p>
+    </div>
+    <canvas id="explorer-chart" width="960" height="340" role="img" aria-label="Line chart of the selected indicator, 2020 to 2024"></canvas>
+    <p class="chart-note" id="explorer-source"></p>
+  </section>
+
+  <section id="movers" class="block">
+    <p class="kicker">02 · Biggest Movers</p>
+    <h2>What moved most between 2020 and 2024?</h2>
+    <p class="section-intro">The indicators, ranked by how much they changed. One indicator, GDP growth, starts 2020 below zero, so no % change is meaningful for it — it sits out the % ranking (switch to absolute change to see it). Tap a row to load it into the Change Explorer above.</p>
+    <div class="movers-toggle" role="group" aria-label="Rank movers by">
+      <button type="button" data-movers-mode="pct" class="active">By % change</button>
+      <button type="button" data-movers-mode="abs">By absolute change</button>
+    </div>
+    <ol class="movers-list" id="movers-list">
+      <li>Loading the ranking…</li>
+    </ol>
+  </section>
+
+  <section id="story" class="block">
+    <p class="kicker">03 · The Story in Three Acts</p>
+    <h2>2020, 2022, 2024 — three turning points.</h2>
+    <p class="section-intro">Five years of numbers, read as a story: the shock, the rebound, and the new normal. Each act shows the indicators that moved most in that year, against the year before.</p>
+    <div class="acts" id="acts">
+      <p>Loading the story…</p>
+    </div>
+  </section>
+
+  <section id="compare" class="block">
+    <p class="kicker">04 · Head to Head</p>
+    <h2>Two numbers, one chart.</h2>
+    <p class="section-intro">Compare any two indicators on the same timeline. Both series are indexed to 2020 = 100, so a giant and a small number can be read side by side.</p>
+    <div class="explorer-controls">
+      <label for="compare-a">First indicator
+        <select id="compare-a"></select>
+      </label>
+      <label for="compare-b">Second indicator
+        <select id="compare-b"></select>
+      </label>
+    </div>
+    <canvas id="compare-chart" width="960" height="340" role="img" aria-label="Indexed comparison chart of two indicators, 2020 to 2024"></canvas>
+    <div id="compare-table"></div>
+  </section>
+
+  <section id="table" class="block">
+    <p class="kicker">05 · All Numbers</p>
+    <h2>Every indicator, 2020 vs 2024.</h2>
+    <div class="table-controls">
+      <label for="table-search">Find an indicator
+        <input id="table-search" type="search" placeholder="Try “poverty” or “exports”">
+      </label>
+      <p class="hint">Tap a column heading to sort.</p>
+    </div>
+    <div class="table-wrap">
+      <table id="full-table">
+        <thead>
+          <tr>
+            <th data-sort="name">Indicator</th>
+            <th data-sort="v2020">2020</th>
+            <th data-sort="v2024">2024</th>
+            <th data-sort="change">Change</th>
+            <th data-sort="pct">% change</th>
+          </tr>
+        </thead>
+        <tbody id="full-table-body">
+          <tr><td colspan="5">Loading the table…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Indonesia in Motion</strong> — an independent, original statistics site about Indonesia, built around change over time.</p>
+  <p id="sources-note"></p>
+  <p>This site works fully offline: no network requests, no tracking, no cookies. Charts are drawn by the site’s own code.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
